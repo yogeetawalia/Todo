@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - ToDo App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, <%= user.username %> 👋</h1>
+
+    <!-- Add Todo -->
+    <form action="/add-todo" method="POST">
+      <input type="text" name="task" placeholder="Enter a new task" required>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Todo List -->
+    <h2>Your Tasks</h2>
+    <ul>
+      <% todos.forEach(todo => { %>
+        <li class="<%= todo.completed ? 'completed' : '' %>">
+          <span><%= todo.task %></span>
+          <div class="actions">
+            <form action="/complete-todo/<%= todo._id %>" method="POST" style="display:inline;">
+              <button type="submit" class="complete">
+                <%= todo.completed ? "Undo" : "Complete" %>
+              </button>
+            </form>
+            <form action="/delete-todo/<%= todo._id %>" method="POST" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+
+    <p style="text-align:center; margin-top:20px;">
+      <a href="/logout">Logout</a>
+    </p>
+  </div>
+</body>
+</html>
